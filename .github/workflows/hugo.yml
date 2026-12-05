@@ -1,12 +1,13 @@
 # Official Hugo docs workflow (gohugo.io/host-and-deploy/host-on-github-pages/),
-# trimmed for this era-matched setup.
+# trimmed for this site.
 #
-# HUGO_VERSION is deliberately PINNED to 0.111.3 (extended, libsass built in):
-#  - the theme (hello-friend-ng @ 8270f8e) hard-codes "transpiler" "libsass",
-#    which hard-errors on Hugo >= 0.170.0
-#  - config.toml still uses pre-0.1xx keys (paginate, Pygments*, [blackfriday])
-# Modernizing Hugo = separate change: bump this, add a Dart Sass install step,
-# migrate config keys, and let the theme ship a libsass-free partial.
+# 2026-12 modernization: Hugo 0.171.0 via the standard archive (the extended
+# edition and LibSass are gone since 0.170) plus pinned Dart Sass for the
+# theme's SCSS. The in-repo layouts/ overrides (head.html, footer.html,
+# posts/rss.xml, posts/single.html) carry the removed-API fixes
+# (Site.Author, resources.ToCSS, Site.GoogleAnalytics, Site.DisqusShortname)
+# - do not remove them when bumping the theme submodule.
+# Old config keys (paginate, Pygments*, [blackfriday]) are tolerated by 0.171.
 
 name: Deploy Hugo site to Pages
 
@@ -26,7 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.111.3
+  HUGO_VERSION: 0.171.0
+  DART_SASS_VERSION: 1.108.2
 
 jobs:
   build:
@@ -42,11 +44,21 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
-      - name: Install Hugo (extended)
+      - name: Install Dart Sass
         run: |
-          wget -O "${{ runner.temp }}/hugo.deb" \
-            https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-            && sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          curl -sfL --output-dir "${{ runner.temp }}" -O \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            && mkdir -p "${HOME}/.local" \
+            && tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            && echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
+
+      - name: Install Hugo
+        run: |
+          curl -sfL --output-dir "${{ runner.temp }}" -O \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            && mkdir -p "${HOME}/.local/hugo" \
+            && tar -C "${HOME}/.local/hugo" -xf "${{ runner.temp }}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            && echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
 
       - name: Build
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
