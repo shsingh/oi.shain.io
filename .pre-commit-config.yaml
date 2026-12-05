@@ -1,0 +1,36 @@
+# See https://pre-commit.com for more information
+# House recipe (ai-infra-for-neteng / trishula / kailash-os) adapted for a Hugo
+# website repo: markdown content, config.toml, .github/workflows yaml, one
+# submodule (theme — not traversed by hooks).
+# This file fixes pre-commit.ci's "error during ci config" on this repo (the
+# app was installed with no config present). Runs in ci mode on every push and
+# locally via `pre-commit run --all-files`.
+default_stages: [pre-commit]
+ci:
+  autofix_prs: false
+  submodules: false
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]   # preserve md two-space hard line breaks
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-executables-have-shebangs
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json
+      - id: check-toml
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  # Secret scanning — the blog is all content, belt and braces.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
