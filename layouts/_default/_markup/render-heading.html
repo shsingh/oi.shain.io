@@ -1,0 +1,14 @@
+{{/* Heading render hook: goldmark default + Quarto-style self-anchor link.
+Two gotchas pinned here:
+  1) Hugo >= 0.13x exposes the auto id inside .Attributes as well — range must
+     skip key "id" or every heading renders id="x" twice (invalid HTML).
+  2) Scoped to non-posts content: the RSS/JSON feeds include full post content,
+     so post-page anchors would ride along into index.xml/feed.json.
+  3) Heading anchors are also affected by capitalization; GitHub-style
+     autoHeadingID lowercases for the id, so "## Papers" still anchors to #papers.
+*/}}
+{{ if not (eq .Page.Section "posts") }}
+<h{{ .Level }} id="{{ .Anchor | safeHTMLAttr }}"{{ with .Attributes }}{{ range $k, $v := . }}{{ if not (eq $k "id") }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}{{ end }}>{{ .Text | safeHTML }}<a href="#{{ .Anchor | safeHTMLAttr }}" class="heading-anchor" aria-label="Link to this heading">#</a></h{{ .Level }}>
+{{ else }}
+<h{{ .Level }} id="{{ .Anchor | safeHTMLAttr }}"{{ with .Attributes }}{{ range $k, $v := . }}{{ if not (eq $k "id") }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}{{ end }}>{{ .Text | safeHTML }}</h{{ .Level }}>
+{{ end }}

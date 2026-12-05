@@ -3,6 +3,7 @@ title: "About"
 date: 2019-03-03
 draft: false
 author: Shain Singh
+summary: "Shain Singh: bio, technology interests and career history — application and network security, automation, networking and distributed computing."
 ---
 ``````
 $ POST /about?definition=blog

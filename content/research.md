@@ -3,11 +3,12 @@ title: "Research"
 date: 2026-12-05
 draft: false
 author: Shain Singh
+summary: "Current topics of interest and research: AI security, agent visibility, kernel-altitude enforcement, post-quantum readiness — the research papers and the open-source projects behind them."
 ---
 
 Current topics of interest and research: AI security, agent visibility, kernel-altitude enforcement, post-quantum readiness. The work splits into two halves — the research papers below and the open-source projects behind them. The papers are living drafts, revised as the implementations move; every paper belongs to a project, and every paper-backed project links back.
 
-## papers
+## Papers
 
 All four papers are work in progress and live beside the code they describe.
 
@@ -43,7 +44,9 @@ The NIST post-quantum standardisation wave moved PQ readiness out of research pa
 
 - **Project:** [pqscan.kalatopi.sh](https://pqscan.kalatopi.sh/)
 
-## projects
+## Projects
+
+The tooling behind the work above — six open-source projects at different stages, from attested releases to incubating efforts. Each entry links its repo and website; the four with papers link back to theirs.
 
 ### kailash
 

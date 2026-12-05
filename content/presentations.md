@@ -3,6 +3,7 @@ title: "Presentations"
 date: 2021-05-23
 draft: false
 author: Shain Singh
+summary: "Talks and conference presentations by year, 2020 through 2023."
 ---
 
 <hr />
