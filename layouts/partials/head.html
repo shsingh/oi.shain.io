@@ -1,10 +1,12 @@
-# Override of themes/hello-friend-ng/layouts/partials/head.html @ 8270f8e
-# (pinned submodule), modernized for Hugo >= 0.171:
-#   - .Site.Author (removed) -> .Site.Params.author.name ([params.author] in config.toml)
-#   - resources.ToCSS (removed) -> css.Sass (Dart Sass binary required in PATH)
-#   - .Site.GoogleAnalytics (removed) -> .Site.Config.Services.GoogleAnalytics.ID
-# Not version-agnostic: css.Sass needs Hugo >= 0.128; ships together with the
-# CI workflow HUGO_VERSION bump.
+{{/*
+Override of themes/hello-friend-ng/layouts/partials/head.html @ 8270f8e
+(pinned submodule), modernized for Hugo >= 0.171:
+  - .Site.Author (removed) -> .Site.Params.author.name ([params.author] in config.toml)
+  - resources.ToCSS (removed) -> css.Sass (Dart Sass binary required in PATH)
+  - .Site.GoogleAnalytics (removed) -> .Site.Config.Services.GoogleAnalytics.ID
+Not version-agnostic: css.Sass needs Hugo >= 0.128; ships together with the
+CI workflow HUGO_VERSION bump. Do not drop these overrides on a theme bump.
+*/}}
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
