@@ -7,7 +7,7 @@ draft: false
 
 I bought my first Apple laptop in 2005 as I was keen to leverage native UNIX programs on x86 hardware. Since that time there have a number of packaging managers that I have used ([Fink](https://www.finkproject.org), [Macports](https://www.macports.org)) to now settle on [Homebrew](https://brew.sh) for installing UNIX programs on my laptop.
 
-In recent years I have found that even with a package manager, software libraries and dependencies of non-native versions of Python and Ruby make installation of programs quite bloated. While storage these days is relatively cheap, I have also started trying to do more with less in terms of laptop hardware resources. 
+In recent years I have found that even with a package manager, software libraries and dependencies of non-native versions of Python and Ruby make installation of programs quite bloated. While storage these days is relatively cheap, I have also started trying to do more with less in terms of laptop hardware resources.
 
 All of these things have brought me to a point where my primary laptop of choice is currently the Apple M1 Macbook Air (MBA). The form factor, size, weight mean it is perfect for travelling as well as working in the office.
 
@@ -16,7 +16,7 @@ I recently made the decision to rely less on using Homebrew for installing softw
 The software that makes all this possible on my M1 MBA is [Multipass](https://multipass.run)
 
 **Pros:**
-- Virtualisation on MacOS uses the extremely efficient and performant [Hypervisor.Framework](https://developer.apple.com/documentation/hypervisor) 
+- Virtualisation on MacOS uses the extremely efficient and performant [Hypervisor.Framework](https://developer.apple.com/documentation/hypervisor)
 - No need to install resource intensive software such as Virtualbox or VMWare Fusion
 
 **Cons:**
@@ -119,7 +119,7 @@ I also haven't as yet played with creating cloud-init scripts to instantiate the
 
 I've been a user of Kali Linux and its predecessor Backtrack since 2006. Back then I primarily used Backtrack as a Live CD deployment and got used to the tools it included. Over the years Kali Linux has become more of a complete desktop operating system for daily use and is based on Debian. While there is a large list of Linux desktop systems for use, I have found Kali Linux suitable for my needs. If I ever had a need for a native graphical Linux environment then I'd be quite comfortable with Kali Linux for that purpose. A major reason for this is that a large number of pentesting tools are very useful for diagnostics, troubleshooting and passive reconnaisance to get a better understanding of the applications and networks I work with.
 
-Kali Linux also provides [slim Docker images](https://www.kali.org/get-kali/#kali-containers) which can be used as the base. 
+Kali Linux also provides [slim Docker images](https://www.kali.org/get-kali/#kali-containers) which can be used as the base.
 
 ```Bash
 

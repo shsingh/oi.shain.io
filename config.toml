@@ -103,8 +103,8 @@ customJS = []
 justifyContent = false # Set "text-align: justify" to .content.
 
 
-# Custom footer 
-# If you want, you can easily override the default footer with your own content. 
+# Custom footer
+# If you want, you can easily override the default footer with your own content.
 #
 [params.footer]
 trademark = true
