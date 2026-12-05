@@ -1,17 +1,14 @@
 baseURL = "https://oi.shain.io"
 title = "{{ name: Shain Singh }}"
-languageCode = "en"
+locale = "en"
 theme = "hello-friend-ng"
 
-PygmentsCodeFences = true
-PygmentsStyle = "monokai"
-PygmentsUseClasses = true
-
-paginate = 10
 rssLimit = 10                                                                                                     # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
 
-googleAnalytics = "UA-18013336-6"
+# googleAnalytics: dropped the dead UA-18013336-6 ID (Universal Analytics stopped
+# processing long ago; it collected nothing). To restore analytics, create a GA4
+# property and set: [services.googleAnalytics] id = "G-XXXXXXX"
 # disqusShortname = ""
 
 archetypeDir = "archetypes"
@@ -34,15 +31,18 @@ disableSitemap = false
 disable404 = false
 disableHugoGeneratorInject = false
 
+# was: paginate = 10 (removed key; moved to [pagination].pagerSize)
+[pagination]
+pagerSize = 10
+
 [permalinks]
 posts = "/thoughts/:title/"
 
 [params.author]
 name = "Shain Singh"
 
-[blackfriday]
-hrefTargetBlank = true
-
+# was: [blackfriday] hrefTargetBlank — superseded by the render-link.html override,
+# which adds target=_blank rel=noopener to https links.
 # [taxonomies]
 #  tag      = "tags"
 #  category = "categories"
@@ -68,6 +68,13 @@ title = true
 hardWraps = false
 unsafe = true
 xhtml = false
+
+# was: PygmentsCodeFences/PygmentsStyle/PygmentsUseClasses — chroma emits classes,
+# colourised by the theme's SCSS.
+[markup.highlight]
+codeFences = true
+noClasses = false
+style = "monokai"
 
 
 [params]
