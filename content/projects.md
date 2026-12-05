@@ -7,13 +7,13 @@ author: Shain Singh
 
 Things I am building — distribution, tooling and platform work with an AI-security edge.
 
-## Kailash OS
+## kailash
 
-A NixOS-based Linux distribution for AI security — one declaratively built environment for offensive, defensive, and platform tooling. Kailash OS keeps the distribution contract that made Kali Linux the default security environment: curated tooling, category navigation, live images, and self-consistent surfaces. The AI systems stack is the surface Kali Linux never mapped — the Nix flakes define everything that attacks, defends, or runs an AI system exactly once.
+A NixOS-based Linux distribution for AI security — one declaratively built environment for offensive, defensive, and platform tooling. kailash keeps the distribution contract that made Kali Linux the default security environment: curated tooling, category navigation, live images, and self-consistent surfaces. The AI systems stack is the surface Kali Linux never mapped — the Nix flakes define everything that attacks, defends, or runs an AI system exactly once.
 
 **Code:** [github.com/kailash-os/kailash-os](https://github.com/kailash-os/kailash-os) · **Website:** [kailash.site](https://kailash.site/) · **Docs:** [docs.kailash.tools](https://docs.kailash.tools/) · **Recipes:** [book.kailash.tools](https://book.kailash.tools/)
 
-## Trishula
+## trishula
 
 eBPF-native, developer-first WAF & API firewall for Kubernetes — kernel shield, userspace engine, control plane.
 
