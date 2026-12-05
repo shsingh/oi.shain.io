@@ -37,7 +37,7 @@ disableHugoGeneratorInject = false
 [permalinks]
 posts = "/thoughts/:title/"
 
-[author]
+[params.author]
 name = "Shain Singh"
 
 [blackfriday]
