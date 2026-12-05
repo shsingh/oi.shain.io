@@ -171,7 +171,3 @@ url = "presentations/"
 identifier = "projects"
 name = "Projects"
 url = "projects/"
-[[menu.main]]
-identifier = "training"
-name = "Training"
-url = "training/"
