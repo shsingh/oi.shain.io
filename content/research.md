@@ -3,50 +3,12 @@ title: "Research"
 date: 2026-12-05
 draft: false
 author: Shain Singh
-summary: "What I am working on right now: AI security, agent visibility, kernel-altitude enforcement, and post-quantum readiness. Each topic has a paper and the open-source project behind it."
+summary: "What I am working on right now: AI security, agent visibility, kernel-altitude enforcement, and post-quantum readiness. The open-source projects below are the tooling for that work."
 ---
 
-My current topics of interest and research: AI security, agent visibility, kernel-altitude enforcement, and post-quantum readiness. Each topic has two parts: a paper, and the open-source project behind it. The papers are living drafts. I revise them as the implementations change, every paper belongs to a project, and every paper-backed project links back to the paper.
-
-## Papers
-
-All four papers are work in progress. Each one lives beside the code it describes.
-
-### trishula
-
-**Paper:** [Trishula: An eBPF-Native, Developer-First Web Application and API Firewall for Kubernetes (PDF)](https://trishula.dev/assets/trishula-paper.pdf) · 19 pp
-
-The WAF is the last major security control that never reached everyday developers. iptables, mTLS, OAuth, and secrets vaults all spread because someone shipped usable tooling for them. The WAF stayed appliance-shaped, so most Kubernetes estates bolt on nginx or run nothing. This paper states that thesis and the design. One policy source compiles into three deployables. A per-node eBPF shield (XDP at the NIC, TC at the interfaces) answers in roughly a microsecond. A userspace engine runs seven detection families and matches OWASP CRS verdicts through an embedded Coraza evaluator. The paper also surveys Coraza, ModSecurity, SafeLine, open-appsec, CrowdSec, and fail2ban with a feature-coverage matrix, and it sets out the adoption plan for a developer-first rollout.
-
-- **Project:** [trishula.dev](https://trishula.dev/)
-
-### kailash
-
-**Paper:** [Kailash OS — An Operating System for Building and Securing AI (PDF)](https://kailash.site/kailash-paper.pdf) · 21 pp
-
-People who build AI systems and people who break them work in different environments. Builders live in language-specific virtual environments with per-project state. Breakers run a rolling penetration-testing distribution. Kailash OS takes the distribution contract that made Kali Linux the default security environment and applies it to the stack Kali never mapped. It packages the full lifecycle of AI security work: offensive tooling (LLM red teaming, prompt injection, agent and MCP attacks, model supply chain, adversarial ML), defensive tooling (guardrail frameworks, evaluation harnesses, model provenance and signing), and the platform layer underneath. The paper records the taxonomy work from MITRE ATLAS and the OWASP standards, the manifest-driven architecture, and the release engineering of a reproducible, lockfile-versioned OS.
-
-- **Project:** [kailash.site](https://kailash.site/)
-
-### agentpcap
-
-**Paper:** [Agentpcap: reading agent tool calls at the socket boundary (PDF)](https://agentpcap.kalatopi.sh/agentpcap-paper.pdf) · 11 pp
-
-This survey covers what an operator can actually see of agent tool-call traffic today, across four classes of tooling: in-path gateways, secure web gateways with protocol detection, endpoint and eBPF capture, and inventory scanning. Each class solves part of the problem and leaves something behind. The residue collapses to a six-item gap set: routed-only coverage, mandatory TLS decryption, per-host agent scoping, missing MCP session semantics, and no append-only record of tool flows. The paper then sketches the deliberately narrow build that closes those gaps: a read-only tap at socket and pipe boundaries. It reassembles MCP and agent-to-agent (A2A) sessions and appends every flow to a lossless, per-host ledger for capability-drift review. It ships as one static binary in two placement modes, and it does not sit in the traffic path.
-
-- **Project:** [agentpcap.kalatopi.sh](https://agentpcap.kalatopi.sh/)
-
-### pqscan
-
-**Paper:** [pqscan: A Fast, Chainable Cipher-Configuration Scanner for TLS, QUIC, and Post-Quantum Readiness (PDF)](https://pqscan.kalatopi.sh/pqscan-paper.pdf) · 22 pp
-
-NIST's post-quantum standardisation moved PQ readiness out of research papers and into the live cipher settings of TLS and QUIC. Security teams audit that layer least, and tooling covers it worst. Exhaustive probes are interactive and handle one target at a time. Fast large-scale scanners carry thin TLS insight and no post-quantum classification. pqscan is a single static Go binary. It reads the complete cipher-configuration plane (protocol versions, cipher suites, key-exchange groups, signature algorithms, certificates) in four modes: fast, deep, pq, and selftest. It emits chainable, schema-versioned JSONL and scores every negotiated parameter as pq, pq_hybrid, classic, or obsolete. The classification tables come from the IANA registry, not from hand-editing.
-
-- **Project:** [pqscan.kalatopi.sh](https://pqscan.kalatopi.sh/)
+My current topics of interest and research: AI security, agent visibility, kernel-altitude enforcement, and post-quantum readiness. The open-source projects below are the tooling for that work. They sit at different stages, from attested releases to incubating efforts. Each entry links its repo and website. Four of them also have a paper, and each project links its own.
 
 ## Projects
-
-Six open-source projects sit behind the papers, at different stages from attested releases to incubating efforts. Each entry links its repo and website. The four with papers link back to the paper.
 
 ### kailash
 
