@@ -8,8 +8,6 @@ summary: "What I am working on right now: AI security, agent visibility, kernel-
 
 My current topics of interest and research: AI security, agent visibility, kernel-altitude enforcement, and post-quantum readiness. The open-source projects below are the tooling for that work. They sit at different stages, from attested releases to incubating efforts. Each entry links its repo and website. Four of them also have a paper, and each project links its own.
 
-## Projects
-
 ### kailash
 
 kailash is a NixOS-based Linux distribution for AI security: one declaratively built environment for offensive, defensive, and platform tooling. It keeps the distribution contract that made Kali Linux the default security environment: curated tooling, category navigation, live images, and self-consistent surfaces. Kali never mapped the AI systems stack. kailash does: its Nix flakes define everything that attacks, defends, or runs an AI system, exactly once.
